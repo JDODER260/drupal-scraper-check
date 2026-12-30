@@ -1,0 +1,38 @@
+<?php
+
+/**
+ * @file
+ * Making and deleting what the module keeps.
+ */
+
+declare(strict_types=1);
+
+use Drupal\Core\File\FileSystemInterface;
+use Drupal\scraper_check\Checks;
+
+/**
+ * Implements hook_schema().
+ */
+function scraper_check_schema(): array {
+  return [
+    'scraper_check' => [
+      'description' => 'What the scraper check counts and remembers. The ids are hashes.',
+      'fields' => [
+        'id' => ['type' => 'varchar_ascii', 'length' => 33, 'not null' => TRUE],
+        'count' => ['type' => 'int', 'size' => 'big', 'not null' => TRUE, 'default' => 0],
+        'value' => ['type' => 'text', 'size' => 'normal'],
+        'expires' => ['type' => 'int', 'size' => 'big', 'not null' => TRUE, 'default' => 0],
+      ],
+      'primary key' => ['id'],
+      'indexes' => ['expires' => ['expires']],
+    ],
+  ];
+}
+
+/**
+ * Implements hook_uninstall().
+ */
+function scraper_check_uninstall(): void {
+  \Drupal::service(FileSystemInterface::class)->deleteRecursive(Checks::folder());
+  \Drupal::state()->deleteMultiple(['scraper_check.tried', 'scraper_check.said']);
+}

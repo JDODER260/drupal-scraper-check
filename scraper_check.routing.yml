@@ -1,0 +1,7 @@
+scraper_check.settings:
+  path: '/admin/config/system/scraper-check'
+  defaults:
+    _form: '\Drupal\scraper_check\Form\SettingsForm'
+    _title: 'Scraper Check'
+  requirements:
+    _permission: 'administer scraper check'

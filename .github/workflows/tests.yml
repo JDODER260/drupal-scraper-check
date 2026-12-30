@@ -1,0 +1,36 @@
+name: Tests
+
+# Everything here is done in about a minute. Keep it so.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {php: "8.3", drupal: "^11"}
+          - {php: "8.5", drupal: "^12"}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: shivammathur/setup-php@v2
+        with: {php-version: "${{ matrix.php }}", coverage: none, extensions: "pdo_sqlite, gd, curl"}
+      - run: composer validate --strict
+      - run: |
+          composer create-project "drupal/recommended-project:${{ matrix.drupal }}" site --no-install --no-interaction
+          composer --working-dir=site config repositories.this '{"type": "path", "url": "..", "options": {"symlink": false, "versions": {"jdoder260/drupal-scraper-check": "0.1.0"}}}'
+          composer --working-dir=site require jdoder260/drupal-scraper-check --no-interaction --no-progress --no-audit
+      - run: php tests/run.php site

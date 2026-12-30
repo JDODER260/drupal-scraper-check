@@ -1,0 +1,6 @@
+name: Scraper Check
+type: module
+description: 'An "Are you human?" page for the visitors who look like scrapers and AI crawlers, and only for them. Nobody is ever blocked.'
+package: Security
+core_version_requirement: ^11.2 || ^12
+configure: scraper_check.settings

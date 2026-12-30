@@ -1,0 +1,17 @@
+scraper_check.settings:
+  type: config_object
+  label: 'Scraper Check settings'
+  mapping:
+    enabled: { type: boolean, label: 'On' }
+    only_watch: { type: boolean, label: 'Only watch' }
+    provider: { type: string, label: 'Who draws the check' }
+    site_key: { type: string, label: 'Site key' }
+    secret_key: { type: string, label: 'Secret key' }
+    ask_abroad: { type: boolean, label: 'Ask everybody from other countries' }
+    home_countries: { type: sequence, label: 'Not other countries', sequence: { type: string } }
+    pages_a_minute: { type: integer, label: 'Pages a minute' }
+    exempt_paths: { type: sequence, label: 'Never asked at', sequence: { type: string } }
+    allow_ips: { type: sequence, label: 'Never ask these', sequence: { type: string } }
+    contact: { type: string, label: 'Contact' }
+    address_header: { type: string, label: 'Address header' }
+    behind_cloudflare: { type: boolean, label: 'Believe Cloudflare' }

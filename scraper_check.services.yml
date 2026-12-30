@@ -1,0 +1,23 @@
+services:
+  scraper_check.table:
+    class: Drupal\scraper_check\Table
+    arguments: ['@database']
+  scraper_check.checks:
+    class: Drupal\scraper_check\Checks
+    arguments: ['@config.factory', '@scraper_check.table', '@current_user', '@logger.factory']
+  # Before the page cache (200), which answers for most pages, and after the reverse proxy (300), which knows who a visitor is.
+  scraper_check.middleware:
+    class: Drupal\scraper_check\Middleware
+    arguments: ['@scraper_check.checks', '@session_configuration']
+    tags:
+      - { name: http_middleware, priority: 210 }
+  scraper_check.look:
+    class: Drupal\scraper_check\EventSubscriber\Look
+    arguments: ['@scraper_check.checks', '@session_configuration']
+    tags:
+      - { name: event_subscriber }
+  scraper_check.command:
+    class: Drupal\scraper_check\Command
+    arguments: ['@scraper_check.checks']
+    tags:
+      - { name: console.command }

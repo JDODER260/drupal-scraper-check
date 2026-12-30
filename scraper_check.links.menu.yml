@@ -1,0 +1,5 @@
+scraper_check.settings:
+  title: 'Scraper Check'
+  description: 'Who gets the "Are you human?" check.'
+  parent: system.admin_config_system
+  route_name: scraper_check.settings

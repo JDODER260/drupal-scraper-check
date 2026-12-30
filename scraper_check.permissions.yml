@@ -1,0 +1,3 @@
+administer scraper check:
+  title: 'Administer Scraper Check'
+  restrict access: true

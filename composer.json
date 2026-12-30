@@ -1,0 +1,11 @@
+{
+    "name": "jdoder260/drupal-scraper-check",
+    "description": "Drupal module: an \"Are you human?\" page for the visitors who look like scrapers and AI crawlers, and only for them.",
+    "keywords": ["drupal", "drupal-module", "scraper", "bot", "bot-detection", "ai-crawler", "gptbot", "turnstile", "hcaptcha", "recaptcha", "captcha"],
+    "homepage": "https://github.com/JDODER260/drupal-scraper-check",
+    "license": "MIT",
+    "type": "drupal-module",
+    "require": {"php": ">=8.3", "drupal/core": "^11.2 || ^12", "jdoder260/scraper-check": "^0.1.3"},
+    "extra": {"installer-name": "scraper_check"},
+    "config": {"sort-packages": true}
+}
